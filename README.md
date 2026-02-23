@@ -8,25 +8,21 @@ The environment runs on **Proxmox VE (Type-1 Hypervisor)** to simulate realistic
 
 ---
 
-## Network Topology - Phase 1
-
-The current architecture utilizes **Bridged Mode** to facilitate initial package updates and environment deployment.
-
 graph TD
-  isp["Campus ISP<br/>Internet"] -->|Wall Jack| sw["TP-Link TL-SG105 Switch"]
+    ISP(("Campus ISP / Internet")) -->|Wall Jack| Switch["TP-Link TL-SG105 Switch"]
 
-  subgraph Physical_Layer["Physical Layer"]
-    sw -->|Ethernet| desktop["Windows Desktop"]
-    sw -->|Ethernet| imac["iMac Server<br/>(Proxmox Host)"]
-  end
+    subgraph "Physical Layer"
+        Switch -->|Ethernet| Desktop["Windows Desktop"]
+        Switch -->|Ethernet| iMac["iMac Server (Proxmox Host)"]
+    end
 
-  subgraph Proxmox_Virtual_Environment["Proxmox Virtual Environment"]
-    imac -->|vmbr0 Bridge| kali["Kali Linux<br/>(Attacker)"]
-    imac -->|vmbr0 Bridge| ubuntu["Ubuntu Server<br/>(Target)"]
-  end
+    subgraph "Proxmox Virtual Environment"
+        iMac -->|vmbr0 Bridge| Kali["Kali Linux (Attacker)"]
+        iMac -->|vmbr0 Bridge| Ubuntu["Ubuntu Server (Target)"]
+    end
 
-  style desktop fill:#f9f,stroke:#333,stroke-width:2px
-  style imac fill:#bbf,stroke:#333,stroke-width:2px
+    style Desktop fill:#f9f,stroke:#333,stroke-width:2px
+    style iMac fill:#bbf,stroke:#333,stroke-width:2px
 ---
 
 ## Troubleshooting Log

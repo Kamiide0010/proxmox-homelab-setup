@@ -8,6 +8,7 @@ The environment runs on **Proxmox VE (Type-1 Hypervisor)** to simulate realistic
 
 ---
 
+```mermaid
 graph TD
     ISP(("Campus ISP / Internet")) -->|Wall Jack| Switch["TP-Link TL-SG105 Switch"]
 
@@ -23,6 +24,7 @@ graph TD
 
     style Desktop fill:#f9f,stroke:#333,stroke-width:2px
     style iMac fill:#bbf,stroke:#333,stroke-width:2px
+```
 ---
 
 ## Troubleshooting Log

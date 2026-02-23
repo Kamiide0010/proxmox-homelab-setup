@@ -12,12 +12,12 @@ The environment runs on **Proxmox VE (Type-1 Hypervisor)** to simulate realistic
 graph TD
     ISP(("Campus ISP / Internet")) -->|Wall Jack| Switch["TP-Link TL-SG105 Switch"]
 
-    subgraph "Physical Layer"
+    subgraph "Physical"
         Switch -->|Ethernet| Desktop["Windows Desktop"]
         Switch -->|Ethernet| iMac["iMac Server (Proxmox Host)"]
     end
 
-    subgraph "Proxmox Virtual Environment"
+    subgraph "Proxmox"
         iMac -->|vmbr0 Bridge| Kali["Kali Linux (Attacker)"]
         iMac -->|vmbr0 Bridge| Ubuntu["Ubuntu Server (Target)"]
     end
